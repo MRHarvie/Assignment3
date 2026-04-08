@@ -1,10 +1,14 @@
 // Step 3: Setup the Character page
+// STEP 3: Updated to use backend instead of rickandmortyapi.com
 
 import Character from '@/components/Character'
 
-// Get individual character data using the ID
+// Getting individual charactrr data using the ID from MongoDB
 async function getCharacter(id) {
-  const res = await fetch(`https://rickandmortyapi.com/api/character/${id}`)
+  // STEP 3: Changed from external API to Next.js
+  const res = await fetch(`http://localhost:3000/api/characters/${id}`, {
+    cache: 'no-store'
+  })
   
   if (!res.ok) {
     throw new Error('Failed to fetch character')
@@ -14,7 +18,7 @@ async function getCharacter(id) {
 }
 
 export default async function CharacterDetail({ params }) {
-  //  params.id is coming from the [id] folder name in the URL
+  // NOTETOSELF* params.id comes from the [id] folder name in the URL
   const character = await getCharacter(params.id)
 
   return (
